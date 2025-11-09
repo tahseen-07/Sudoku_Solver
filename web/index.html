@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Sudoku Solver Viewer</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Sudoku Solver</h1>
+                <p class="subtitle">Reads solved board from <code>backend/output.txt</code></p>
+            </header>
+
+            <main>
+                <div id="board" class="sudoku-board"></div>
+
+                <div class="controls">
+                    <button id="reload">Load / Reload</button>
+                    <button id="use-sample">Use Sample Puzzle (writes nothing)</button>
+                </div>
+            </main>
+
+            <footer>
+                <p>Make sure you've run the backend to generate <code>backend/output.txt</code>.</p>
+            </footer>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>

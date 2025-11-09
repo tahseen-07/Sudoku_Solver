@@ -1,0 +1,8 @@
+cd "backend"
+clang++ -std=c++17 -O2 main.cpp -o sudoku_solver
+./sudoku_solver puzzle.txt
+cat "backend/output.txt"
+cd ..
+python3 -m http.server 8000 &
+open "http://localhost:8000/web/index.html"
+(cd "backend" && clang++ -std=c++17 -O2 main.cpp -o sudoku_solver && ./sudoku_solver puzzle.txt)

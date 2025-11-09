@@ -1,0 +1,11 @@
+# Build artifacts and binaries
+/backend/sudoku_solver
+/backend/*.o
+
+# Solver output
+/backend/output.txt
+
+# macOS and editor
+.DS_Store
+.vscode/
+*.swp

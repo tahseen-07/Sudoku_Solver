@@ -1,0 +1,35 @@
+#!/usr/bin/env zsh
+# Wrapper script to build (if needed) and run the Sudoku solver
+# Place this file in the project root and run `./solvepattern`.
+
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+BACKEND_DIR="$SCRIPT_DIR/backend"
+EXEC="$BACKEND_DIR/sudoku_solver"
+
+# If executable doesn't exist, try to compile
+if [ ! -x "$EXEC" ]; then
+  echo "Executable not found, compiling backend..."
+  cd "$BACKEND_DIR"
+  if command -v g++ >/dev/null 2>&1; then
+  g++ -std=c++17 -O2 main.cpp -o sudoku_solver
+    echo "Compiled $EXEC"
+  else
+    echo "g++ not found. Please install a C++ compiler (g++)." >&2
+    exit 1
+  fi
+fi
+
+# Forward optional filename argument to the solver (default: puzzle.txt)
+INPUT_ARG="${1:-}"
+cd "$BACKEND_DIR"
+if [ -n "$INPUT_ARG" ]; then
+  ./sudoku_solver "$INPUT_ARG"
+else
+  ./sudoku_solver
+fi
+
+# Print where the output was written
+echo
+echo "Solved board written to: $BACKEND_DIR/output.txt"
+exit 0
